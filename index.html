@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230a0a0f'/%3E%3Cpath d='M8 18l-6-6 6-6 1.4 1.4L4.8 12l4.6 4.6zm8 0l-1.4-1.4L19.2 12l-4.6-4.6L16 6l6 6z' fill='%233b82f6'/%3E%3C/svg%3E">
+<title>Charan Sai — Portfolio | Developer & Security Enthusiast</title>
+<meta name="description" content="Charan Sai — BCA student, web developer, and cybersecurity enthusiast. Portfolio of skills, training, and education.">
+<meta name="author" content="Charan Sai">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Charan Sai — Portfolio">
+<meta property="og:description" content="BCA student exploring web development & cybersecurity. Check out my skills, training, and education.">
+<meta property="og:type" content="website">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0f;
+    --card: #13131c;
+    --border: #232333;
+    --text: #e8e8f0;
+    --muted: #8b8ba3;
+    --blue: #3b82f6;
+    --blue-soft: #60a5fa;
+    --blue-glow: rgba(59, 130, 246, 0.35);
+    --red: #ef4444;
+    --red-soft: #f87171;
+    --grad: linear-gradient(135deg, #3b82f6, #ef4444);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ---------- NAVBAR ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 7%;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-size: 1.1rem; font-weight: 800;
+    font-family: 'Consolas', 'Courier New', monospace;
+    text-decoration: none;
+  }
+  .logo .lt { color: var(--blue); }
+  .logo .slash { color: var(--red); }
+  .logo .name { color: var(--text); }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav ul a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.83rem; font-weight: 600;
+    transition: color 0.25s;
+  }
+  nav ul a:hover { color: var(--blue-soft); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; padding: 120px 7% 60px;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 10%; right: 5%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.08), transparent 60%);
+    pointer-events: none;
+  }
+  .hero .hello { font-size: 0.85rem; color: var(--blue); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 16px; }
+  .hero h1 .grad {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .tagline { font-size: 1.15rem; color: var(--muted); max-width: 580px; margin-bottom: 16px; }
+  .hero .type-line { font-size: 1.1rem; margin-bottom: 38px; }
+  .hero .type-line .prefix { color: var(--muted); }
+  .hero .type-line .typed { color: var(--blue-soft); font-weight: 700; }
+  .hero .type-line .cursor { color: var(--red); font-weight: 400; animation: blink 1s infinite; }
+  @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+  .hero .btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    padding: 14px 30px; border-radius: 8px;
+    text-decoration: none; font-weight: 700; font-size: 0.9rem;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary {
+    background: var(--blue); color: #fff;
+    box-shadow: 0 8px 24px var(--blue-glow);
+  }
+  .btn-primary:hover { background: #2563eb; transform: translateY(-2px); }
+  .btn-outline { border: 1.5px solid var(--border); color: var(--text); background: transparent; }
+  .btn-outline:hover { border-color: var(--blue); background: rgba(59, 130, 246, 0.08); }
+  .btn-column { flex-direction: column; gap: 2px; }
+  .btn .btn-note { display: block; font-size: 0.62rem; font-weight: 600; font-style: italic; opacity: 0.85; }
+
+  /* ---------- SECTIONS ---------- */
+  section { padding: 85px 7%; max-width: 1100px; margin: 0 auto; }
+  .section-title { margin-bottom: 46px; }
+  .section-title .num { font-family: 'Consolas', monospace; color: var(--red); font-size: 0.85rem; margin-bottom: 4px; display: block; }
+  .section-title h2 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; }
+  .section-title h2 span {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 16px; font-size: 0.98rem; }
+  .about-text strong { color: var(--text); }
+  .about-text .hl-blue { color: var(--blue-soft); font-weight: 700; }
+  .about-text .hl-red { color: var(--red-soft); font-weight: 700; }
+  .about-side {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px;
+  }
+  .about-side h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 16px; color: var(--text); }
+  .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .k { color: var(--muted); }
+  .info-row .v { color: var(--text); font-weight: 600; }
+  .info-row .v.blue { color: var(--blue-soft); }
+
+  /* ---------- CURRENTLY ---------- */
+  .current-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 3px solid var(--blue);
+    border-radius: 12px; padding: 28px 32px;
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+  .current-dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 12px var(--blue);
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .current-box .text { flex: 1; min-width: 200px; }
+  .current-box .text .label { font-size: 0.72rem; color: var(--red-soft); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 4px; }
+  .current-box .text p { font-size: 0.98rem; color: var(--text); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .skill {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 18px; text-align: center;
+    transition: all 0.3s;
+  }
+  .skill:hover { border-color: var(--blue); transform: translateY(-4px); box-shadow: 0 12px 30px var(--blue-glow); }
+  .skill .ic { font-size: 1.7rem; margin-bottom: 10px; }
+  .skill h3 { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
+  .skill p { font-size: 0.74rem; color: var(--muted); }
+
+  /* ---------- PROJECTS ---------- */
+  .writeups-box {
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 14px; padding: 50px 32px;
+    text-align: center;
+  }
+  .writeups-box .ic { font-size: 2.5rem; margin-bottom: 16px; }
+  .writeups-box h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+  .writeups-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 22px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .writeups-box .placeholder-tag {
+    display: inline-block; font-size: 0.72rem; font-weight: 700;
+    color: var(--red-soft); background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 4px 14px; border-radius: 20px;
+  }
+
+  /* ---------- TOOLS ---------- */
+  .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .tool {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px 14px; text-align: center;
+    transition: all 0.25s;
+  }
+  .tool:hover { border-color: var(--blue); transform: translateY(-3px); }
+  .tool .ic { font-size: 1.5rem; margin-bottom: 8px; }
+  .tool h3 { font-size: 0.82rem; font-weight: 700; }
+
+  /* ---------- AREAS ---------- */
+  .areas-list { display: flex; flex-wrap: wrap; gap: 12px; }
+  .area {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 24px; padding: 10px 22px;
+    font-size: 0.88rem; font-weight: 600; color: var(--muted);
+    transition: all 0.25s;
+  }
+  .area:hover { border-color: var(--blue); color: var(--blue-soft); transform: translateY(-2px); }
+  .area .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; }
+  .area .dot.blue { background: var(--blue); }
+  .area .dot.red { background: var(--red); }
+
+  /* ---------- TRAINING ---------- */
+  .training-list { display: flex; flex-direction: column; gap: 16px; }
+  .training {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 28px;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    flex-wrap: wrap;
+    transition: all 0.25s;
+  }
+  .training:hover { border-color: var(--blue); }
+  .training .what { flex: 1; min-width: 200px; }
+  .training .what h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .training .what p { font-size: 0.84rem; color: var(--muted); }
+  .training .badge {
+    font-size: 0.75rem; font-weight: 700; color: var(--blue-soft);
+    background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 6px 16px; border-radius: 20px; white-space: nowrap;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-list { display: flex; flex-direction: column; gap: 16px; }
+  .edu {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 28px;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    flex-wrap: wrap;
+  }
+  .edu .what h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .edu .what p { font-size: 0.84rem; color: var(--muted); }
+  .edu .when {
+    font-size: 0.78rem; font-weight: 700; color: var(--red-soft);
+    background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);
+    padding: 6px 16px; border-radius: 20px; white-space: nowrap;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap { text-align: center; max-width: 640px; margin: 0 auto; }
+  .contact-wrap > p { color: var(--muted); margin-bottom: 36px; }
+  .contact-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 40px; }
+  .c-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 26px 14px;
+    text-decoration: none; color: var(--text);
+    transition: all 0.3s;
+  }
+  .c-card:hover { border-color: var(--blue); transform: translateY(-4px); box-shadow: 0 8px 24px var(--blue-glow); }
+  .c-card .ic { font-size: 1.5rem; margin-bottom: 10px; }
+  .c-card .l { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 6px; }
+  .c-card .v { font-size: 0.8rem; font-weight: 700; word-break: break-all; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 7%; text-align: center;
+    color: var(--muted); font-size: 0.8rem;
+  }
+  footer .heart { color: var(--red); }
+  footer .updated { margin-top: 6px; opacity: 0.6; font-size: 0.74rem; }
+
+  /* ---------- SCROLL TO TOP ---------- */
+  .scroll-top {
+    position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    background: var(--blue); color: #fff;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+    box-shadow: 0 6px 20px var(--blue-glow);
+    font-size: 1.1rem; font-weight: 700;
+  }
+  .scroll-top.show { opacity: 1; pointer-events: auto; }
+  .scroll-top:hover { background: #2563eb; transform: translateY(-3px); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+    .hero h1 { font-size: 2.4rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+    .contact-cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .contact-cards { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#top" class="logo"><span class="lt"><</span><span class="slash">/</span><span class="gt">></span> <span class="name">Charan Sai</span></a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#current">Now</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="hello">Hello, I'm</div>
+  <h1>Charan <span class="grad">Sai</span></h1>
+  <p class="tagline">BCA student exploring web development & cybersecurity — building projects, solving problems, and learning every day.</p>
+  <div class="type-line">
+    <span class="prefix">> </span><span class="typed" id="typeText">Web Developer</span><span class="cursor">|</span>
+  </div>
+  <div class="btns">
+    <a href="#projects" class="btn btn-primary btn-column">
+      <span>View My Work</span>
+      <span class="btn-note">(work in progress)</span>
+    </a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-title">
+    <span class="num">01.</span>
+    <h2>About <span>Me</span></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Web development gave me the <span class="hl-blue">canvas</span>. Cybersecurity gave me the <span class="hl-red">mindset</span>. The rest — I'll earn.</p>
+    </div>
+    <div class="about-side">
+      <h3>Quick Info</h3>
+      <div class="info-row"><span class="k">Name</span><span class="v">Charan Sai</span></div>
+      <div class="info-row"><span class="k">Location</span><span class="v">Hyderabad, India</span></div>
+      <div class="info-row"><span class="k">Degree</span><span class="v">BCA — Computer Applications</span></div>
+      <div class="info-row"><span class="k">Focus</span><span class="v blue">Web Dev & Security</span></div>
+      <div class="info-row"><span class="k">Email</span><span class="v">vcharansaix01@gmail.com</span></div>
+      <div class="info-row"><span class="k">Status</span><span class="v blue">Open to opportunities</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY WORKING ON -->
+<section id="current">
+  <div class="section-title">
+    <span class="num">02.</span>
+    <h2>Currently <span>Working On</span></h2>
+  </div>
+  <div class="current-box">
+    <div class="current-dot"></div>
+    <div class="text">
+      <div class="label">Right Now</div>
+      <p>Building and deploying web projects, exploring cybersecurity labs on TryHackMe, pwn.college, and HackTheBox, and sharpening programming skills for competitions on Unstop.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-title">
+    <span class="num">03.</span>
+    <h2>Programming <span>Skills</span></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill">
+      <div class="ic">🌐</div>
+      <h3>Web Development</h3>
+      <p>HTML  CSS  JavaScript</p>
+    </div>
+    <div class="skill">
+      <div class="ic">🐍</div>
+      <h3>Python</h3>
+      <p>Scripting & automation</p>
+    </div>
+    <div class="skill">
+      <div class="ic">💾</div>
+      <h3>C</h3>
+      <p>Programming fundamentals</p>
+    </div>
+    <div class="skill">
+      <div class="ic">☕</div>
+      <h3>Java</h3>
+      <p>Object-oriented programming</p>
+    </div>
+    <div class="skill">
+      <div class="ic">🔒</div>
+      <h3>Bash</h3>
+      <p>Linux command line</p>
+    </div>
+    <div class="skill">
+      <div class="ic">🛠️</div>
+      <h3>Git</h3>
+      <p>Version control</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-title">
+    <span class="num">04.</span>
+    <h2>Featured <span>Projects</span></h2>
+  </div>
+  <div class="writeups-box">
+    <div class="ic">🚧</div>
+    <h3>Still Working On Them</h3>
+    <p>Real, meaningful projects take time — and I'd rather build something worth showing than fill this page just for the sake of it. Work in progress will be added here soon.</p>
+    <div class="placeholder-tag">🚧 Under Construction</div>
+  </div>
+</section>
+
+<!-- TOOLS & PLATFORMS -->
+<section id="tools">
+  <div class="section-title">
+    <span class="num">05.</span>
+    <h2>Tools & <span>Platforms</span></h2>
+  </div>
+  <div class="tools-grid">
+    <div class="tool"><div class="ic">💻</div><h3>VS Code</h3></div>
+    <div class="tool"><div class="ic">🌐</div><h3>GitHub</h3></div>
+    <div class="tool"><div class="ic">🚀</div><h3>Netlify</h3></div>
+    <div class="tool"><div class="ic">▲</div><h3>Vercel</h3></div>
+    <div class="tool"><div class="ic">🐧</div><h3>Linux</h3></div>
+    <div class="tool"><div class="ic">🔧</div><h3>Git</h3></div>
+  </div>
+</section>
+
+<!-- AREAS EXPLORED -->
+<section id="areas">
+  <div class="section-title">
+    <span class="num">06.</span>
+    <h2>Areas <span>Explored</span></h2>
+  </div>
+  <div class="areas-list">
+    <span class="area"><span class="dot blue"></span>Web Development</span>
+    <span class="area"><span class="dot red"></span>Cybersecurity</span>
+    <span class="area"><span class="dot blue"></span>Frontend Design</span>
+    <span class="area"><span class="dot red"></span>Linux & Bash</span>
+    <span class="area"><span class="dot blue"></span>Python Programming</span>
+    <span class="area"><span class="dot red"></span>Networking Fundamentals</span>
+    <span class="area"><span class="dot blue"></span>SEO & Deployment</span>
+    <span class="area"><span class="dot red"></span>Problem Solving</span>
+  </div>
+</section>
+
+<!-- TRAINING & PROGRAMS -->
+<section id="training">
+  <div class="section-title">
+    <span class="num">07.</span>
+    <h2>Training & <span>Programs</span></h2>
+  </div>
+  <div class="training-list">
+    <div class="training">
+      <div class="what">
+        <h3>📺 YouTube Lectures — Self-Learning</h3>
+        <p>Learning from the best free resources — Professor Messer (networking & security), freeCodeCamp (programming & web development), and Harvard's cybersecurity lectures.</p>
+      </div>
+      <div class="badge">Ongoing</div>
+    </div>
+    <div class="training">
+      <div class="what">
+        <h3>⚡ Unstop — Competitions & Challenges</h3>
+        <p>Active participant in coding competitions and hackathons on the Unstop platform.</p>
+      </div>
+      <div class="badge">Active</div>
+    </div>
+    <div class="training">
+      <div class="what">
+        <h3>🔒 Cybersecurity Labs</h3>
+        <p>Hands-on practice with security labs — learning networking, web security, and penetration testing fundamentals.</p>
+      </div>
+      <div class="badge">Active</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-title">
+    <span class="num">08.</span>
+    <h2>My <span>Education</span></h2>
+  </div>
+  <div class="edu-list">
+    <div class="edu">
+      <div class="what">
+        <h3>🎓 BCA — Bachelor of Computer Applications</h3>
+        <p>Pragathi Degree College</p>
+      </div>
+      <div class="when">2025 — 2028</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-title">
+    <span class="num">09.</span>
+    <h2>Get In <span>Touch</span></h2>
+  </div>
+  <div class="contact-wrap">
+    <p>Want to collaborate, have a project idea, or just want to say hi? My inbox is always open — I'll get back to you as soon as I can!</p>
+    <div class="contact-cards">
+      <a href="mailto:vcharansaix01@gmail.com" class="c-card">
+        <div class="ic">📧</div>
+        <div class="l">Email</div>
+        <div class="v">vcharansaix01@gmail.com</div>
+      </a>
+      <a href="https://github.com/charanX01" target="_blank" class="c-card">
+        <div class="ic">💻</div>
+        <div class="l">GitHub</div>
+        <div class="v">charanX01</div>
+      </a>
+      <a href="https://www.linkedin.com/in/charan-sai-17046b383/" target="_blank" class="c-card">
+        <div class="ic">🔗</div>
+        <div class="l">LinkedIn</div>
+        <div class="v">Charan Sai</div>
+      </a>
+      <a href="https://www.instagram.com/_charan_sai_58_9_" target="_blank" class="c-card">
+        <div class="ic">📸</div>
+        <div class="l">Instagram</div>
+        <div class="v">_charan_sai_58_9_</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & built with <span class="heart">♥</span> by Charan Sai</p>
+  <p class="updated">Last updated: September 2026  Hyderabad, India</p>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<a href="#" class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</a>
+
+<script>
+  // Typing animation
+  var roles = ['Web Developer', 'BCA Student', 'Exploring Security Engineering', 'Scroll to know more ↓'];
+  var roleIndex = 0, charIndex = 0, deleting = false;
+  var typeEl = document.getElementById('typeText');
+
+  function typeLoop() {
+    var current = roles[roleIndex];
+    if (!deleting) {
+      typeEl.textContent = current.substring(0, ++charIndex);
+      if (charIndex === current.length) { deleting = true; setTimeout(typeLoop, 1800); return; }
+      setTimeout(typeLoop, 75);
+    } else {
+      typeEl.textContent = current.substring(0, --charIndex);
+      if (charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; }
+      setTimeout(typeLoop, 40);
+    }
+  }
+  typeLoop();
+
+  // Scroll to top button
+  var scrollTop = document.getElementById('scrollTop');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 500) {
+      scrollTop.classList.add('show');
+    } else {
+      scrollTop.classList.remove('show');
+    }
+  });
+  scrollTop.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
